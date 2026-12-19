@@ -192,14 +192,14 @@
         <span class="pdp-tag">${STYLE_LABEL[p.style]}</span>
         <h1>${esc(p.name)}</h1>
         <div class="pdp-price">${inr(p.price)}</div>
-        <p class="pdp-desc">${esc(p.desc)}. Coated and anti-tarnish, so it keeps its glow through every commute, coffee run and celebration.</p>
+        <p class="pdp-desc">${p.story ? esc(p.story) : esc(p.desc) + '. Coated and anti-tarnish, so it keeps its glow through every commute, coffee run and celebration.'}</p>
         <div class="buy-row">
           <div class="qty"><button data-pq="-1" aria-label="Decrease">−</button><span id="pq">1</span><button data-pq="1" aria-label="Increase">+</button></div>
           <button class="btn" data-add-pdp="${p.id}">Add to bag — ${inr(p.price)}</button>
         </div>
         <button class="btn ghost wish-btn" data-wish="${p.id}">${wish.has(p.id) ? '♥ Saved to wishlist' : '♡ Add to wishlist'}</button>
         <div class="details">
-          <details open><summary>Details</summary><ul><li>${esc(p.desc)}</li><li>Coated finish with anti-tarnish protection</li><li>Semi-precious stones, crystals &amp; pearls</li><li>Nickel- and lead-free</li></ul></details>
+          <details open><summary>Details</summary><ul>${(p.details || [p.desc]).map(d => `<li>${esc(d)}</li>`).join('')}${p.category === 'Charms & Keychains' ? '' : '<li>Coated finish with anti-tarnish protection</li><li>Nickel- and lead-free</li>'}</ul></details>
           <details><summary>Care</summary><p>Anti-tarnish means low-maintenance — but to keep the sparkle, avoid perfume directly on the piece, wipe with a soft cloth and store in the pouch it comes in.</p></details>
           <details><summary>Shipping</summary><p>We're launching soon! Add it to your bag and join the list at checkout to be first in line.</p></details>
         </div>
