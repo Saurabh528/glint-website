@@ -791,7 +791,7 @@ window.PRODUCTS = [
   "desc": "East-west marquise crystal on a coiled gold band",
   "category": "Rings",
   "price": 1299,
-  "style": "office",
+  "style": "glam",
   "images": [
    "images/R04-000.jpg",
    "images/R04-001.jpg",
