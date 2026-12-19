@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glint — everyday jewellery everyone asks about</title>
+  <meta name="description" content="Cute, semi-precious, coated and anti-tarnish everyday jewellery — from bold and glamorous to dainty and office-ready.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announce">Anti-tarnish · Coated · Made for every day — <em>launching soon</em></div>
+  <header class="nav">
+    <button class="icon-btn menu-btn" aria-label="Menu" data-action="menu">☰</button>
+    <nav class="nav-links">
+      <a href="#/shop">Shop all</a>
+      <a href="#/shop?cat=Earrings">Earrings</a>
+      <a href="#/shop?cat=Bracelets">Bracelets</a>
+      <a href="#/shop?cat=Rings">Rings</a>
+      <a href="#/shop?cat=Necklaces">Necklaces</a>
+      <a href="#/shop?cat=Charms%20%26%20Keychains">Charms</a>
+    </nav>
+    <a href="#/" class="logo">Glint</a>
+    <div class="nav-right">
+      <a href="#/about" class="about-link">Our story</a>
+      <button class="icon-btn cart-btn" data-action="open-cart" aria-label="Open bag">
+        Bag <span class="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="footer">
+    <div class="footer-brand">Glint</div>
+    <p>Jewellery that turns heads. Please don't gatekeep us.</p>
+    <div class="footer-links"><a href="#/shop">Shop</a><a href="#/about">Our story</a></div>
+    <small>© <span id="year"></span> Glint. All pieces anti-tarnish &amp; coated for everyday wear.</small>
+  </footer>
+
+  <!-- cart drawer -->
+  <div class="overlay" data-action="close-all"></div>
+  <aside class="drawer" aria-label="Shopping bag">
+    <div class="drawer-head"><h3>Your bag</h3><button class="icon-btn" data-action="close-all" aria-label="Close">✕</button></div>
+    <div class="drawer-body"></div>
+    <div class="drawer-foot"></div>
+  </aside>
+
+  <!-- coming soon modal -->
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="soon-title">
+    <div class="modal-card">
+      <button class="icon-btn modal-close" data-action="close-all" aria-label="Close">✕</button>
+      <div class="sparkle">✦</div>
+      <h2 id="soon-title">Something beautiful is on its way</h2>
+      <p>We are currently building this beautiful brand and will launch these products very soon. Thank you for loving them before they've even arrived!</p>
+      <form class="soon-form">
+        <label for="soon-email">Stay in touch to be the first to know when these products are available.</label>
+        <div class="soon-row">
+          <input id="soon-email" type="email" placeholder="you@email.com" required autocomplete="email">
+          <button class="btn" type="submit">Notify me</button>
+        </div>
+        <p class="soon-msg" aria-live="polite"></p>
+      </form>
+      <p class="fine">We'll save the pieces in your bag, so you get first dibs when they land.</p>
+    </div>
+  </div>
+
+  <div class="toast" aria-live="polite"></div>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
